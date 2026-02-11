@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruzamento Financeiro Pro - Automatize sua Reconciliação</title>
+    <meta name="description" content="Sistema que automatiza a conferência entre títulos e extratos bancários. Economize 95% do tempo e elimine erros humanos.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1F4E78 0%, #2c6094 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s;
+        }
+        
+        header p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ffc107;
+            color: #1F4E78;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Problemas */
+        .problems {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .problems h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1F4E78;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .problem-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Solução */
+        .solution {
+            padding: 80px 0;
+        }
+        
+        .solution h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1F4E78;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Benefícios */
+        .benefits {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1F4E78 0%, #2c6094 100%);
+            color: white;
+        }
+        
+        .benefits h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        
+        .benefit-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .benefit-item .check {
+            font-size: 2rem;
+            margin-right: 20px;
+            color: #ffc107;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 80px 0;
+        }
+        
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1F4E78;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .pricing-card.featured {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1F4E78;
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1F4E78;
+            margin: 20px 0;
+        }
+        
+        .price span {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .features-list {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .features-list li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* CTA Final */
+        .final-cta {
+            padding: 100px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #1F4E78;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1F4E78;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1.2rem;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>💰 Cruzamento Financeiro Pro</h1>
+            <p>Automatize a conferência entre títulos e extratos bancários</p>
+            <p><strong>Economize 95% do tempo e elimine erros humanos</strong></p>
+            <a href="#pricing" class="cta-button">Experimente Grátis por 30 Dias</a>
+        </div>
+    </header>
+    
+    <!-- Problemas -->
+    <section class="problems">
+        <div class="container">
+            <h2>Você Enfrenta Estes Desafios?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon">⏰</div>
+                    <h3>Tempo Desperdiçado</h3>
+                    <p>Gasta 2+ horas por semana conferindo manualmente títulos e extratos</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">❌</div>
+                    <h3>Erros Humanos</h3>
+                    <p>Erros de digitação e conferência custam caro e causam problemas</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">📊</div>
+                    <h3>Falta de Organização</h3>
+                    <p>Planilhas espalhadas, sem histórico organizado e rastreável</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">😰</div>
+                    <h3>Stress Desnecessário</h3>
+                    <p>Pressão para fechar mês sem erros e com prazos apertados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solução -->
+    <section class="solution">
+        <div class="container">
+            <h2>A Solução Que Você Precisa</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Rápido</h3>
+                    <p>Processa em 30 segundos o que levaria 2 horas manualmente</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h3>Preciso</h3>
+                    <p>100% de precisão, zero erros humanos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h3>Simples</h3>
+                    <p>Interface intuitiva, qualquer um usa</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📈</div>
+                    <h3>Profissional</h3>
+                    <p>Relatórios em Excel prontos para uso</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔒</div>
+                    <h3>Seguro</h3>
+                    <p>Dados criptografados e protegidos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">☁️</div>
+                    <h3>Web</h3>
+                    <p>Acesse de qualquer lugar, qualquer hora</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Benefícios -->
+    <section class="benefits">
+        <div class="container">
+            <h2>Benefícios Reais Para Seu Negócio</h2>
+            <div class="benefit-list">
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    <span><strong>Economize 8+ horas por mês</strong> que podem ser usadas em tarefas mais estratégicas</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    <span><strong>Elimine 100% dos erros</strong> de conferência manual</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    <span><strong>Identifique divergências</strong> automaticamente antes que virem problemas</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    <span><strong>Histórico completo</strong> de todas as conferências realizadas</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    <span><strong>Relatórios profissionais</strong> em Excel prontos para apresentar</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    <span><strong>Redução de stress</strong> da equipe financeira</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2>Planos e Preços</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>🆓 Gratuito</h3>
+                    <div class="price">
+                        R$ 0
+                        <span>/mês</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>5 processamentos/mês</li>
+                        <li>Todos os recursos básicos</li>
+                        <li>Histórico de 30 dias</li>
+                        <li>Suporte por email</li>
+                    </ul>
+                    <a href="#" class="cta-button">Começar Grátis</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>⭐ Premium</h3>
+                    <div class="price">
+                        R$ 97
+                        <span>/mês</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><strong>Processamentos ILIMITADOS</strong></li>
+                        <li>Histórico completo</li>
+                        <li>Suporte prioritário</li>
+                        <li>Relatórios personalizados</li>
+                        <li>API de integração</li>
+                        <li>Múltiplos usuários</li>
+                    </ul>
+                    <a href="#" class="cta-button">Assinar Premium</a>
+                    <p style="margin-top: 15px;"><small>ou R$ 970/ano (economize 17%)</small></p>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>🏢 Enterprise</h3>
+                    <div class="price">
+                        R$ 497
+                        <span>/mês</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Tudo do Premium +</li>
+                        <li>Usuários ilimitados</li>
+                        <li>White label</li>
+                        <li>Integração com ERP</li>
+                        <li>Servidor dedicado</li>
+                        <li>SLA garantido</li>
+                        <li>Gerente de conta</li>
+                    </ul>
+                    <a href="#" class="cta-button">Fale Conosco</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="font-size: 1.2rem; color: #666;">
+                    🎁 <strong>30 dias de teste grátis</strong> em qualquer plano • Cancele quando quiser • Sem compromisso
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ROI -->
+    <section class="solution" style="background: #f8f9fa;">
+        <div class="container">
+            <h2>Retorno Sobre Investimento (ROI)</h2>
+            <div style="max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="text-align: center; color: #1F4E78; margin-bottom: 30px;">Cálculo Conservador</h3>
+                
+                <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <strong>Tempo economizado:</strong><br>
+                    2 horas/semana × 4 semanas = <strong>8 horas/mês</strong>
+                </div>
+                
+                <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <strong>Valor do seu tempo:</strong><br>
+                    8 horas × R$ 100/hora = <strong>R$ 800/mês</strong>
+                </div>
+                
+                <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <strong>Investimento:</strong><br>
+                    Plano Premium = <strong>R$ 97/mês</strong>
+                </div>
+                
+                <div style="margin: 30px 0; padding: 20px; background: #d4edda; border-radius: 8px; text-align: center;">
+                    <h3 style="color: #155724; margin-bottom: 10px;">Economia Líquida</h3>
+                    <div style="font-size: 2.5rem; color: #155724; font-weight: bold;">
+                        R$ 703/mês
+                    </div>
+                    <p style="margin-top: 10px; color: #155724;">
+                        ROI de <strong>724%</strong> ao mês!
+                    </p>
+                </div>
+                
+                <p style="text-align: center; color: #666; margin-top: 20px;">
+                    Sem contar a eliminação de erros custosos e o ganho de tranquilidade
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Final -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Pronto Para Transformar Sua Conferência Financeira?</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; color: #666;">
+                Junte-se a centenas de empresas que já economizam tempo e dinheiro
+            </p>
+            <a href="#pricing" class="cta-button">Comece Seu Teste Grátis Agora</a>
+            <p style="margin-top: 20px; color: #999;">
+                ✓ Teste grátis por 30 dias • ✓ Sem cartão de crédito • ✓ Cancele quando quiser
+            </p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Cruzamento Financeiro Pro. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px;">
+                <a href="#" style="color: white; margin: 0 10px;">Termos de Uso</a> | 
+                <a href="#" style="color: white; margin: 0 10px;">Política de Privacidade</a> | 
+                <a href="#" style="color: white; margin: 0 10px;">Contato</a>
+            </p>
+            <p style="margin-top: 20px; opacity: 0.8;">
+                📧 contato@cruzamentofinanceiro.com.br<br>
+                📱 WhatsApp: (81) 9XXXX-XXXX
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Google Analytics (adicionar seu código)
+        // window.dataLayer = window.dataLayer || [];
+        // function gtag(){dataLayer.push(arguments);}
+        // gtag('js', new Date());
+        // gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</body>
+</html>
